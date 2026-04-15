@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>홍길동 | 포트폴리오</title>
+  <meta name="description" content="홍길동의 개인 포트폴리오 웹사이트" />
+
+  <!-- Google Fonts: Noto Serif KR (본문) + DM Serif Display (헤딩) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Noto+Serif+KR:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================
+       CSS 변수 — 여기서 색상·폰트·간격을 한 번에 수정 가능
+       ========================================================= */
+    :root {
+      --color-bg:        #FAFAF8;
+      --color-surface:   #FFFFFF;
+      --color-border:    #E4E2DC;
+      --color-text:      #1A1916;
+      --color-muted:     #6B6860;
+      --color-accent:    #2C5F8A;   /* 포인트 색상 — 원하는 색으로 교체 */
+      --color-accent-lt: #EBF2F8;
+
+      --font-display: 'DM Serif Display', Georgia, serif;
+      --font-body:    'Noto Serif KR', Georgia, serif;
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+
+      --max-w: 860px;
+      --section-gap: 80px;
+    }
+
+    /* =========================================================
+       리셋 & 기본
+       ========================================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--color-bg);
+      color: var(--color-text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    img { display: block; max-width: 100%; }
+
+    a { color: var(--color-accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* =========================================================
+       레이아웃 유틸리티
+       ========================================================= */
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* 섹션 공통 */
+    .section {
+      padding: var(--section-gap) 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .section:last-of-type { border-bottom: none; }
+
+    /* 섹션 레이블 (영문 소문자) */
+    .section-label {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: var(--color-muted);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    /* 섹션 타이틀 */
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 4vw, 30px);
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: 32px;
+      color: var(--color-text);
+    }
+
+    /* 플레이스홀더 박스 — 나중에 실제 콘텐츠로 교체 */
+    .placeholder {
+      background: var(--color-accent-lt);
+      border: 1px dashed var(--color-accent);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      font-size: 13px;
+      color: var(--color-accent);
+      margin-bottom: 16px;
+    }
+
+    /* 카드 공통 */
+    .card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      margin-bottom: 16px;
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .card-sub {
+      font-size: 12px;
+      color: var(--color-muted);
+      margin-bottom: 10px;
+    }
+    .card-body {
+      font-size: 14px;
+      color: var(--color-muted);
+      line-height: 1.7;
+    }
+
+    /* 태그 뱃지 */
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 500;
+      background: var(--color-accent-lt);
+      color: var(--color-accent);
+      padding: 3px 9px;
+      border-radius: 100px;
+      margin: 0 4px 4px 0;
+    }
+
+    /* =========================================================
+       네비게이션
+       ========================================================= */
+    #nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 250, 248, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 18px;
+      color: var(--color-text);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+      font-size: 13px;
+    }
+
+    .nav-links a {
+      color: var(--color-muted);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--color-text); text-decoration: none; }
+
+    /* 관리자 버튼 */
+    #admin-btn {
+      font-size: 12px;
+      font-family: var(--font-body);
+      padding: 6px 14px;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      background: var(--color-surface);
+      color: var(--color-muted);
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    #admin-btn:hover { border-color: var(--color-accent); color: var(--color-accent); }
+    #admin-btn.logged-in { border-color: var(--color-accent); color: var(--color-accent); background: var(--color-accent-lt); }
+
+    /* =========================================================
+       섹션 01 — HERO
+       ========================================================= */
+    #hero {
+      padding: 100px 0 80px;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .hero-eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      color: var(--color-muted);
+      margin-bottom: 16px;
+    }
+
+    .hero-name {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 8vw, 64px);
+      font-weight: 400;
+      line-height: 1.08;
+      margin-bottom: 20px;
+    }
+
+    .hero-tagline {
+      font-size: 16px;
+      color: var(--color-muted);
+      max-width: 480px;
+      margin-bottom: 32px;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      padding: 10px 22px;
+      background: var(--color-accent);
+      color: #fff;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      transition: opacity 0.2s;
+    }
+    .hero-cta:hover { opacity: 0.85; text-decoration: none; }
+
+    /* =========================================================
+       섹션 02 — 자기소개 (ABOUT)
+       ========================================================= */
+    #about .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    /* 프로필 이미지 자리 */
+    .about-photo-box {
+      aspect-ratio: 3/4;
+      background: var(--color-border);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-muted);
+      font-size: 13px;
+    }
+
+    .about-info dt {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-top: 16px;
+    }
+    .about-info dd { font-size: 14px; margin-top: 2px; }
+
+    /* =========================================================
+       섹션 03 — 교내외 활동 (ACTIVITIES)
+       ========================================================= */
+    #activities .activity-list { list-style: none; }
+
+    .activity-item {
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      gap: 16px 24px;
+      padding: 20px 0;
+      border-top: 1px solid var(--color-border);
+    }
+    .activity-item:last-child { border-bottom: 1px solid var(--color-border); }
+
+    .activity-period {
+      font-size: 12px;
+      color: var(--color-muted);
+      padding-top: 2px;
+    }
+
+    .activity-name { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+    .activity-role { font-size: 12px; color: var(--color-accent); margin-bottom: 6px; }
+    .activity-desc { font-size: 13px; color: var(--color-muted); line-height: 1.65; }
+
+    /* =========================================================
+       섹션 04 — 프로젝트 (PROJECTS)
+       ========================================================= */
+    #projects .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .project-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .project-card-title { font-size: 15px; font-weight: 600; }
+    .project-card-period { font-size: 11px; color: var(--color-muted); }
+    .project-card-desc { font-size: 13px; color: var(--color-muted); line-height: 1.65; flex: 1; }
+    .project-card-tags { margin-top: 4px; }
+    .project-card-link { font-size: 12px; color: var(--color-accent); margin-top: 4px; }
+
+    /* =========================================================
+       섹션 05 — 작품 갤러리 (GALLERY)
+       ========================================================= */
+    #gallery .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 12px;
+    }
+
+    .gallery-item {
+      aspect-ratio: 1/1;
+      background: var(--color-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-muted);
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; }
+    .gallery-item .gallery-caption {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: rgba(26, 25, 22, 0.65);
+      color: #fff;
+      font-size: 11px;
+      padding: 6px 10px;
+    }
+
+    /* =========================================================
+       섹션 06 — 동영상 (VIDEOS)
+       ========================================================= */
+    #videos .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .video-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .video-thumb {
+      aspect-ratio: 16/9;
+      background: var(--color-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-muted);
+      font-size: 12px;
+    }
+
+    /* iframe 임베드 시 thumb 대신 사용 */
+    .video-embed {
+      aspect-ratio: 16/9;
+      width: 100%;
+      border: none;
+    }
+
+    .video-info { padding: 12px 16px; }
+    .video-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+    .video-desc { font-size: 12px; color: var(--color-muted); }
+
+    /* =========================================================
+       섹션 07 — 연락처 (CONTACT)
+       ========================================================= */
+    #contact .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .contact-info dt {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-top: 20px;
+    }
+    .contact-info dd { font-size: 14px; margin-top: 4px; }
+
+    .contact-form label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: var(--color-muted);
+      margin-bottom: 6px;
+      margin-top: 16px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      background: var(--color-surface);
+      font-family: var(--font-body);
+      font-size: 14px;
+      color: var(--color-text);
+      transition: border-color 0.2s;
+      resize: vertical;
+    }
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      outline: none;
+      border-color: var(--color-accent);
+    }
+
+    .contact-form textarea { min-height: 120px; }
+
+    .contact-form button {
+      margin-top: 16px;
+      padding: 10px 24px;
+      background: var(--color-accent);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: 14px;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .contact-form button:hover { opacity: 0.85; }
+
+    /* =========================================================
+       푸터
+       ========================================================= */
+    #footer {
+      padding: 32px 0;
+      border-top: 1px solid var(--color-border);
+      text-align: center;
+      font-size: 12px;
+      color: var(--color-muted);
+    }
+
+    /* =========================================================
+       관리자 로그인 모달
+       ========================================================= */
+    #admin-modal {
+      display: none;               /* JS로 flex 전환 */
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 500;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-box {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 32px 36px;
+      width: 100%;
+      max-width: 360px;
+      position: relative;
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      margin-bottom: 24px;
+    }
+
+    .modal-box label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--color-muted);
+      margin-bottom: 6px;
+      margin-top: 14px;
+    }
+
+    .modal-box input {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: 14px;
+      color: var(--color-text);
+    }
+    .modal-box input:focus { outline: none; border-color: var(--color-accent); }
+
+    .modal-error {
+      font-size: 12px;
+      color: #c0392b;
+      margin-top: 8px;
+      display: none;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .btn-primary {
+      flex: 1;
+      padding: 10px;
+      background: var(--color-accent);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .btn-primary:hover { opacity: 0.85; }
+
+    .btn-ghost {
+      flex: 1;
+      padding: 10px;
+      background: transparent;
+      color: var(--color-muted);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .btn-ghost:hover { border-color: var(--color-accent); color: var(--color-accent); }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      background: none;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+      color: var(--color-muted);
+      line-height: 1;
+    }
+
+    /* =========================================================
+       편집 모드 배너
+       ========================================================= */
+    #edit-banner {
+      display: none;
+      background: var(--color-accent);
+      color: #fff;
+      text-align: center;
+      font-size: 13px;
+      padding: 8px 24px;
+      position: sticky;
+      top: 56px;
+      z-index: 99;
+    }
+    #edit-banner.visible { display: block; }
+    #logout-btn {
+      margin-left: 16px;
+      font-size: 12px;
+      background: rgba(255,255,255,0.2);
+      border: none;
+      color: #fff;
+      padding: 3px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    /* =========================================================
+       반응형 — 모바일
+       ========================================================= */
+    @media (max-width: 640px) {
+      #about .about-grid  { grid-template-columns: 1fr; }
+      .activity-item      { grid-template-columns: 1fr; gap: 4px; }
+      #contact .contact-grid { grid-template-columns: 1fr; }
+      .nav-links          { display: none; }   /* 모바일에선 햄버거로 대체 예정 */
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================
+       네비게이션
+       id="nav"
+  ======================================================== -->
+  <nav id="nav" role="navigation" aria-label="주 메뉴">
+    <div class="nav-inner">
+      <a class="nav-logo" href="#hero">홍길동</a>
+
+      <ul class="nav-links">
+        <li><a href="#about">자기소개</a></li>
+        <li><a href="#activities">활동</a></li>
+        <li><a href="#projects">프로젝트</a></li>
+        <li><a href="#gallery">갤러리</a></li>
+        <li><a href="#videos">동영상</a></li>
+        <li><a href="#contact">연락처</a></li>
+      </ul>
+
+      <button id="admin-btn" aria-label="관리자 로그인">관리자 로그인</button>
+    </div>
+  </nav>
+
+  <!-- 편집 모드 배너 -->
+  <div id="edit-banner" role="status">
+    ✏️ 편집 모드 활성화 — 각 섹션의 [편집] 버튼을 눌러 내용을 수정하세요.
+    <button id="logout-btn">로그아웃</button>
+  </div>
+
+
+  <!-- ========================================================
+       섹션 01 — HERO
+       id="hero"
+  ======================================================== -->
+  <section id="hero">
+    <div class="container">
+      <p class="hero-eyebrow">고등학생 포트폴리오 · 2026</p>
+      <h1 class="hero-name">
+        홍길동
+      </h1>
+      <p class="hero-tagline">
+        <!-- TODO: 한 줄 자기소개 · 지망 학과 또는 직무를 입력하세요 -->
+        미래를 설계하는 고등학생. 컴퓨터공학 / 데이터사이언스 지망.
+      </p>
+      <a class="hero-cta" href="#about">더 알아보기 ↓</a>
+    </div>
+  </section>
+
+
+  <!-- ========================================================
+       섹션 02 — 자기소개
+       id="about"
+  ======================================================== -->
+  <section id="about" class="section">
+    <div class="container">
+      <p class="section-label">About</p>
+      <h2 class="section-title">자기소개</h2>
+
+      <div class="about-grid">
+
+        <!-- 프로필 이미지 -->
+        <div class="about-photo-box" id="about-photo" aria-label="프로필 사진 자리">
+          <span>프로필 사진<br/>권장: 3:4 비율</span>
+        </div>
+
+        <!-- 상세 정보 -->
+        <div>
+          <p id="about-bio" style="font-size:15px; line-height:1.8; margin-bottom:24px;">
+            <!-- TODO: 자유 형식 자기소개 단락 -->
+            안녕하세요, 저는 ○○고등학교 3학년에 재학 중인 홍길동입니다.
+            데이터와 기술을 통해 사람들의 삶을 더 편리하게 만드는 일에 관심이 많습니다.
+            교내 프로그래밍 동아리와 봉사활동을 통해 협력과 소통의 중요성을 배웠습니다.
+          </p>
+
+          <dl class="about-info" id="about-details">
+            <dt>학교</dt>
+            <dd id="about-school">○○고등학교 3학년</dd>
+
+            <dt>관심 분야</dt>
+            <dd id="about-interests">컴퓨터공학 / 데이터사이언스 / UI·UX 디자인</dd>
+
+            <dt>목표</dt>
+            <dd id="about-goal">서울 소재 공과대학 컴퓨터공학과 진학</dd>
+
+            <dt>수상·자격증</dt>
+            <dd id="about-awards">정보처리기능사, 학교 수학경시대회 금상 (2025)</dd>
+          </dl>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========================================================
+       섹션 03 — 교내외 활동
+       id="activities"
+  ======================================================== -->
+  <section id="activities" class="section">
+    <div class="container">
+      <p class="section-label">Activities</p>
+      <h2 class="section-title">주요 교내외 활동</h2>
+
+      <!-- TODO: 활동 항목을 아래 패턴으로 복사·추가하세요 -->
+      <ul class="activity-list" id="activity-list">
+
+        <li class="activity-item">
+          <span class="activity-period">2024.03<br/>– 2025.02</span>
+          <div>
+            <p class="activity-name">교내 프로그래밍 동아리 'Byte' 부장</p>
+            <p class="activity-role">부장 · 기획·운영</p>
+            <p class="activity-desc">
+              <!-- TODO: 활동 상세 설명 -->
+              동아리원 12명과 함께 매주 알고리즘 스터디를 운영하고, 연말 교내 해커톤을 기획·진행했습니다.
+            </p>
+          </div>
+        </li>
+
+        <li class="activity-item">
+          <span class="activity-period">2024.07<br/>– 2024.08</span>
+          <div>
+            <p class="activity-name">지역 어르신 IT 교육 봉사활동</p>
+            <p class="activity-role">강사 · 봉사</p>
+            <p class="activity-desc">
+              <!-- TODO: 활동 상세 설명 -->
+              스마트폰·태블릿 활용법을 어르신 20명에게 총 8회 교육하며 디지털 격차 해소에 기여했습니다.
+            </p>
+          </div>
+        </li>
+
+        <li class="activity-item">
+          <span class="activity-period">2025.03<br/>– 현재</span>
+          <div>
+            <p class="activity-name">교내 수학 멘토링 프로그램</p>
+            <p class="activity-role">멘토 · 교육</p>
+            <p class="activity-desc">
+              <!-- TODO: 활동 상세 설명 -->
+              후배 6명의 수학 학습을 주 2회 지도하며 소통 능력과 책임감을 키우고 있습니다.
+            </p>
+          </div>
+        </li>
+
+        <!-- 항목 추가 시 아래 주석을 복사해 위에 붙여넣으세요
+        <li class="activity-item">
+          <span class="activity-period">YYYY.MM – YYYY.MM</span>
+          <div>
+            <p class="activity-name">활동명</p>
+            <p class="activity-role">역할</p>
+            <p class="activity-desc">설명</p>
+          </div>
+        </li>
+        -->
+
+      </ul>
+    </div>
+  </section>
+
+
+  <!-- ========================================================
+       섹션 04 — 프로젝트 경험
+       id="projects"
+  ======================================================== -->
+  <section id="projects" class="section">
+    <div class="container">
+      <p class="section-label">Projects</p>
+      <h2 class="section-title">프로젝트 경험</h2>
+
+      <div class="project-grid" id="project-grid">
+
+        <!-- 프로젝트 카드 01 -->
+        <article class="project-card">
+          <p class="project-card-period">2024.09 – 2024.12</p>
+          <h3 class="project-card-title">학교 급식 알리미 앱</h3>
+          <p class="project-card-desc">
+            <!-- TODO: 프로젝트 설명 -->
+            NEIS API를 활용해 당일 급식 메뉴를 알림으로 전송하는 안드로이드 앱을 개발했습니다.
+          </p>
+          <div class="project-card-tags">
+            <span class="tag">Python</span>
+            <span class="tag">Android Studio</span>
+            <span class="tag">REST API</span>
+          </div>
+          <a class="project-card-link" href="#" target="_blank" rel="noopener">결과물 보기 →</a>
+        </article>
+
+        <!-- 프로젝트 카드 02 -->
+        <article class="project-card">
+          <p class="project-card-period">2025.01 – 2025.03</p>
+          <h3 class="project-card-title">기후변화 데이터 시각화</h3>
+          <p class="project-card-desc">
+            <!-- TODO: 프로젝트 설명 -->
+            공공 기상 데이터를 수집해 지역별 온도 변화 추이를 인터랙티브 차트로 시각화한 웹 프로젝트입니다.
+          </p>
+          <div class="project-card-tags">
+            <span class="tag">HTML/CSS</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Chart.js</span>
+          </div>
+          <a class="project-card-link" href="#" target="_blank" rel="noopener">결과물 보기 →</a>
+        </article>
+
+        <!-- 프로젝트 카드 03 -->
+        <article class="project-card">
+          <p class="project-card-period">2025.04 – 진행 중</p>
+          <h3 class="project-card-title"><!-- TODO: 프로젝트명 --></h3>
+          <p class="project-card-desc">
+            <!-- TODO: 프로젝트 설명 -->
+            진행 중인 프로젝트 설명을 여기에 입력하세요.
+          </p>
+          <div class="project-card-tags">
+            <span class="tag">태그1</span>
+            <span class="tag">태그2</span>
+          </div>
+          <a class="project-card-link" href="#" target="_blank" rel="noopener">결과물 보기 →</a>
+        </article>
+
+      </div><!-- /project-grid -->
+    </div>
+  </section>
+
+
+  <!-- ========================================================
+       섹션 05 — 작품 갤러리
+       id="gallery"
+  ======================================================== -->
+  <section id="gallery" class="section">
+    <div class="container">
+      <p class="section-label">Gallery</p>
+      <h2 class="section-title">작품 사진</h2>
+
+      <div class="gallery-grid" id="gallery-grid">
+
+        <!-- 갤러리 아이템 — 이미지가 준비되면 img 태그로 교체하세요 -->
+        <div class="gallery-item" role="img" aria-label="작품 사진 1">
+          <span>사진 1</span>
+          <!--
+          <img src="images/gallery-01.jpg" alt="작품명 또는 설명" loading="lazy" />
+          <p class="gallery-caption">작품 제목</p>
+          -->
+        </div>
+
+        <div class="gallery-item" role="img" aria-label="작품 사진 2">
+          <span>사진 2</span>
+        </div>
+
+        <div class="gallery-item" role="img" aria-label="작품 사진 3">
+          <span>사진 3</span>
+        </div>
+
+        <div class="gallery-item" role="img" aria-label="작품 사진 4">
+          <span>사진 4</span>
+        </div>
+
+        <div class="gallery-item" role="img" aria-label="작품 사진 5">
+          <span>사진 5</span>
+        </div>
+
+        <div class="gallery-item" role="img" aria-label="작품 사진 6">
+          <span>사진 6</span>
+        </div>
+
+        <!-- 사진 추가 시 위 패턴으로 복사·붙여넣기 -->
+
+      </div><!-- /gallery-grid -->
+    </div>
+  </section>
+
+
+  <!-- ========================================================
+       섹션 06 — 동영상
+       id="videos"
+  ======================================================== -->
+  <section id="videos" class="section">
+    <div class="container">
+      <p class="section-label">Videos</p>
+      <h2 class="section-title">동영상</h2>
+
+      <div class="video-grid" id="video-grid">
+
+        <!-- 동영상 카드 01 — YouTube 임베드 예시 -->
+        <div class="video-card">
+          <!--
+            YouTube 임베드: src="https://www.youtube.com/embed/VIDEO_ID"
+            Vimeo 임베드:   src="https://player.vimeo.com/video/VIDEO_ID"
+          -->
+          <div class="video-thumb" aria-label="동영상 썸네일 1">
+            <span>YouTube / Vimeo URL을<br/>여기에 임베드하세요</span>
+            <!--
+            <iframe class="video-embed"
+              src="https://www.youtube.com/embed/VIDEO_ID"
+              title="영상 제목"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+            -->
+          </div>
+          <div class="video-info">
+            <p class="video-title">영상 제목 1</p>
+            <p class="video-desc"><!-- TODO: 영상 설명 --> 영상에 대한 간단한 설명을 입력하세요.</p>
+          </div>
+        </div>
+
+        <!-- 동영상 카드 02 -->
+        <div class="video-card">
+          <div class="video-thumb" aria-label="동영상 썸네일 2">
+            <span>동영상 2</span>
+          </div>
+          <div class="video-info">
+            <p class="video-title">영상 제목 2</p>
+            <p class="video-desc"><!-- TODO: 영상 설명 --> 영상에 대한 간단한 설명을 입력하세요.</p>
+          </div>
+        </div>
+
+      </div><!-- /video-grid -->
+    </div>
+  </section>
+
+
+  <!-- ========================================================
+       섹션 07 — 연락처
+       id="contact"
+  ======================================================== -->
+  <section id="contact" class="section">
+    <div class="container">
+      <p class="section-label">Contact</p>
+      <h2 class="section-title">연락처</h2>
+
+      <div class="contact-grid">
+
+        <!-- 연락처 정보 -->
+        <dl class="contact-info" id="contact-info">
+          <dt>이메일</dt>
+          <dd><a id="contact-email" href="mailto:your@email.com">your@email.com</a></dd>
+
+          <dt>GitHub</dt>
+          <dd><a id="contact-github" href="https://github.com/" target="_blank" rel="noopener">github.com/username</a></dd>
+
+          <dt>인스타그램</dt>
+          <dd><a id="contact-instagram" href="https://instagram.com/" target="_blank" rel="noopener">@username</a></dd>
+
+          <!-- TODO: 추가 SNS·링크 -->
+        </dl>
+
+        <!-- 문의 폼 -->
+        <form class="contact-form" id="contact-form" onsubmit="handleContactSubmit(event)">
+          <label for="form-name">이름</label>
+          <input type="text" id="form-name" name="name" placeholder="홍길동" required />
+
+          <label for="form-contact">연락처 (이메일 또는 전화)</label>
+          <input type="text" id="form-contact" name="contact" placeholder="example@email.com" required />
+
+          <label for="form-message">메시지</label>
+          <textarea id="form-message" name="message" placeholder="문의 내용을 입력해 주세요." required></textarea>
+
+          <button type="submit">메시지 보내기</button>
+          <p id="form-result" style="margin-top:10px; font-size:13px; color: var(--color-accent); display:none;">
+            메시지가 전송되었습니다. 감사합니다!
+          </p>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========================================================
+       푸터
+       id="footer"
+  ======================================================== -->
+  <footer id="footer" role="contentinfo">
+    <div class="container">
+      <p>© 2026 홍길동. All rights reserved.</p>
+      <p style="margin-top:4px;">Made with ❤️ · <a href="#hero">맨 위로 ↑</a></p>
+    </div>
+  </footer>
+
+
+  <!-- ========================================================
+       관리자 로그인 모달
+       id="admin-modal"
+  ======================================================== -->
+  <div id="admin-modal" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
+    <div class="modal-box">
+      <button class="modal-close" id="modal-close-btn" aria-label="닫기">×</button>
+      <h2 class="modal-title" id="modal-heading">관리자 로그인</h2>
+
+      <label for="modal-id">아이디</label>
+      <input type="text" id="modal-id" placeholder="아이디 입력" autocomplete="username" />
+
+      <label for="modal-pw">비밀번호</label>
+      <input type="password" id="modal-pw" placeholder="비밀번호 입력" autocomplete="current-password" />
+
+      <p class="modal-error" id="modal-error">아이디 또는 비밀번호가 올바르지 않습니다.</p>
+
+      <div class="modal-actions">
+        <button class="btn-ghost" id="modal-cancel-btn">취소</button>
+        <button class="btn-primary" id="modal-login-btn">로그인</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ========================================================
+       JavaScript — 관리자 인증 & 기본 인터랙션
+  ======================================================== -->
+  <script>
+    /* ─── 초기 관리자 계정 (변경 시 아래 값만 수정) ─── */
+    const ADMIN_ID = 'qwer1234';
+    const ADMIN_PW = 'qwer1234';
+
+    /* ─── 상태 ─── */
+    let isLoggedIn = false;
+
+    /* ─── DOM 참조 ─── */
+    const adminBtn      = document.getElementById('admin-btn');
+    const adminModal    = document.getElementById('admin-modal');
+    const modalCloseBtn = document.getElementById('modal-close-btn');
+    const modalCancelBtn= document.getElementById('modal-cancel-btn');
+    const modalLoginBtn = document.getElementById('modal-login-btn');
+    const modalIdInput  = document.getElementById('modal-id');
+    const modalPwInput  = document.getElementById('modal-pw');
+    const modalError    = document.getElementById('modal-error');
+    const editBanner    = document.getElementById('edit-banner');
+    const logoutBtn     = document.getElementById('logout-btn');
+
+    /* ─── 모달 열기 / 닫기 ─── */
+    function openModal() {
+      adminModal.style.display = 'flex';
+      modalIdInput.value = '';
+      modalPwInput.value = '';
+      modalError.style.display = 'none';
+      modalIdInput.focus();
+    }
+
+    function closeModal() {
+      adminModal.style.display = 'none';
+    }
+
+    adminBtn.addEventListener('click', () => {
+      if (isLoggedIn) { logout(); return; }
+      openModal();
+    });
+
+    modalCloseBtn.addEventListener('click', closeModal);
+    modalCancelBtn.addEventListener('click', closeModal);
+
+    /* 모달 바깥 클릭 시 닫기 */
+    adminModal.addEventListener('click', (e) => {
+      if (e.target === adminModal) closeModal();
+    });
+
+    /* 엔터 키로 로그인 */
+    [modalIdInput, modalPwInput].forEach(el =>
+      el.addEventListener('keydown', (e) => { if (e.key === 'Enter') doLogin(); })
+    );
+
+    modalLoginBtn.addEventListener('click', doLogin);
+
+    /* ─── 로그인 처리 ─── */
+    function doLogin() {
+      const id = modalIdInput.value.trim();
+      const pw = modalPwInput.value;
+
+      if (id === ADMIN_ID && pw === ADMIN_PW) {
+        isLoggedIn = true;
+        closeModal();
+        enterEditMode();
+      } else {
+        modalError.style.display = 'block';
+        modalPwInput.value = '';
+        modalPwInput.focus();
+      }
+    }
+
+    /* ─── 편집 모드 진입 ─── */
+    function enterEditMode() {
+      adminBtn.textContent = '편집 중 (로그아웃)';
+      adminBtn.classList.add('logged-in');
+      editBanner.classList.add('visible');
+      /* TODO: 편집 버튼 표시 로직 추가 */
+    }
+
+    /* ─── 로그아웃 ─── */
+    function logout() {
+      isLoggedIn = false;
+      adminBtn.textContent = '관리자 로그인';
+      adminBtn.classList.remove('logged-in');
+      editBanner.classList.remove('visible');
+    }
+
+    logoutBtn.addEventListener('click', logout);
+
+    /* ─── 문의 폼 제출 (기본 동작 방지) ─── */
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      /* TODO: 실제 메일 전송 로직 연결 (EmailJS, FormSpree 등) */
+      const result = document.getElementById('form-result');
+      result.style.display = 'block';
+      e.target.reset();
+    }
+
+    /* ─── 갤러리 클릭 → 라이트박스 (기본 뼈대) ─── */
+    document.querySelectorAll('.gallery-item').forEach(item => {
+      item.addEventListener('click', () => {
+        /* TODO: 라이트박스 확대 구현 */
+        console.log('갤러리 아이템 클릭 — 라이트박스 열기');
+      });
+    });
+  </script>
+
+</body>
+</html>
